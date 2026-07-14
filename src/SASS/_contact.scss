@@ -1,0 +1,904 @@
+@import 'variables';
+@import 'mixins';
+
+$bg-cream: #F5EDE0;
+$brown-base: #8B7355;
+$dark-brown: #5C4033;
+$cta-primary: #D4A574;
+$cta-secondary: #E8B87D;
+$accent: #C9A88F;
+
+
+.contact-container {
+  background: $bg-cream;
+  width: 100vw;
+  min-height: 100vh;
+  padding: 10rem 8% 4rem;
+  position: relative;
+}
+
+.contact-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+// ========================================
+// HEADER
+// ========================================
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 5rem;
+  opacity: 0;
+  animation: slideUp 0.8s ease-out 0.2s forwards;
+
+  .contact-greeting {
+    font-family: "Lora", serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin: 0 0 1rem 0;
+    line-height: 1;
+    color: $dark-brown;
+  }
+
+  .contact-subtitle {
+    font-family: "Lora", serif;
+    font-size: clamp(1.2rem, 1.8vw, 1.8rem);
+    color: $dark-brown;
+    font-style: italic;
+    margin: 0;
+    font-weight: 400;
+  }
+}
+
+// ========================================
+// TWO COLUMN LAYOUT
+// ========================================
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5rem;
+  opacity: 0;
+  animation: slideUp 0.8s ease-out 0.4s forwards;
+}
+
+
+// LEFT COLUMN - INFO
+.contact-info-column {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.contact-intro {
+  p {
+    font-family: "Lora", serif;
+    font-size: clamp(1.05rem, 1.15vw, 1.15rem);
+    line-height: 1.8;
+    color: $dark-brown;
+    margin: 0;
+    font-style: italic;
+  }
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.contact-detail-item {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateX(5px);
+
+    .detail-icon svg {
+      stroke: $cta-primary;
+    }
+  }
+
+  .detail-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0.2rem;
+
+    svg {
+      width: 28px;
+      height: 28px;
+      stroke: $brown-base;
+      transition: all 0.3s ease;
+    }
+  }
+
+  h3 {
+    font-family: "Lora", serif;
+    font-size: clamp(1.1rem, 1.2vw, 1.2rem);
+    color: $dark-brown;
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+  }
+
+  p, a {
+    font-family: "Lora", serif;
+    font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+    color: $brown-base;
+    margin: 0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: block;
+    line-height: 1.6;
+  }
+
+  a:hover {
+    color: $cta-primary;
+  }
+}
+
+// Social Links
+.contact-social-section {
+  padding-top: 2rem;
+  border-top: 2px solid $accent;
+
+  h3 {
+    font-family: "Lora", serif;
+    font-size: clamp(1.1rem, 1.2vw, 1.2rem);
+    color: $dark-brown;
+    margin: 0 0 1.5rem 0;
+    font-weight: 700;
+  }
+}
+
+.social-links-contact {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.social-link-contact {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid $accent;
+  border-radius: 12px;
+  color: $brown-base;
+  transition: all 0.3s ease;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: $brown-base;
+    transition: all 0.3s ease;
+  }
+
+  &:hover {
+    background: $cta-primary;
+    border-color: $cta-primary;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba($cta-primary, 0.3);
+
+    svg {
+      fill: white;
+    }
+  }
+}
+
+// ========================================
+// RIGHT COLUMN - FORM
+// ========================================
+
+.contact-form-column {
+  background: transparent;
+  padding: 0;
+}
+
+.form-intro {
+  margin-bottom: 2.5rem;
+
+  h2 {
+    font-family: "Lora", serif;
+    font-size: clamp(1.8rem, 2.2vw, 2.2rem);
+    color: $dark-brown;
+    margin: 0 0 0.5rem 0;
+    font-weight: 500;
+  }
+
+  p {
+    font-family: "Lora", serif;
+    font-size: clamp(1rem, 1.1vw, 1.1rem);
+    color: $brown-base;
+    margin: 0;
+    font-style: italic;
+  }
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    font-family: "Lora", serif;
+    font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+    color: $dark-brown;
+    font-weight: 700;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    font-family: "Lora", serif;
+    font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+    color: $dark-brown;
+    background: rgba($accent, 0.15);
+    border: 2px solid $accent;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $cta-primary;
+      background: rgba($accent, 0.25);
+      box-shadow: 0 0 0 3px rgba($cta-primary, 0.1);
+    }
+
+    &::placeholder {
+      color: $brown-base;
+      opacity: 0.6;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 150px;
+  }
+}
+
+.form-message {
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  font-family: "Lora", serif;
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+  font-weight: 600;
+
+  &.success {
+    background: rgba($cta-primary, 0.15);
+    color: $dark-brown;
+    border: 2px solid $cta-primary;
+  }
+
+  &.error {
+    background: rgba(#d32f2f, 0.1);
+    color: #d32f2f;
+    border: 2px solid #d32f2f;
+  }
+}
+
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.2rem 2.5rem;
+  background: $cta-primary;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(1rem, 1.1vw, 1.1rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba($cta-primary, 0.3);
+
+  .arrow-icon {
+    width: 16px;
+    height: 16px;
+    filter: brightness(0) invert(1);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover:not(:disabled) {
+    background: darken($cta-primary, 8%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba($cta-primary, 0.4);
+
+    .arrow-icon {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// ========================================
+// ANIMATIONS
+// ========================================
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ========================================
+// RESPONSIVE - COMPREHENSIVE
+// ========================================
+
+// Large Desktop (1600px+)
+@media (min-width: 1600px) {
+  .contact-container {
+    padding: 12rem 8% 5rem;
+  }
+
+  .contact-header {
+    margin-bottom: 6rem;
+  }
+
+  .contact-layout {
+    gap: 6rem;
+  }
+}
+
+// Desktop (1200px - 1599px)
+@media (max-width: 1599px) and (min-width: 1200px) {
+  .contact-container {
+    padding: 11rem 7% 4.5rem;
+  }
+
+  .contact-header {
+    margin-bottom: 5.5rem;
+  }
+
+  .contact-layout {
+    gap: 5rem;
+  }
+}
+
+// Laptop (1024px - 1199px)
+@media (max-width: 1199px) and (min-width: 1024px) {
+  .contact-container {
+    padding: 10rem 6% 4rem;
+  }
+
+  .contact-header {
+    margin-bottom: 4.5rem;
+  }
+
+  .contact-layout {
+    gap: 4rem;
+  }
+
+  .contact-info-column {
+    gap: 2.5rem;
+  }
+
+  .contact-details {
+    gap: 2.2rem;
+  }
+}
+
+// Tablet Portrait (768px - 1023px)
+@media (max-width: 1023px) {
+  .contact-container {
+    padding: 9rem 5% 3rem;
+  }
+
+  .contact-header {
+    margin-bottom: 4rem;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .contact-info-column {
+    gap: 2.5rem;
+  }
+
+  .contact-intro {
+    text-align: center;
+  }
+
+  .contact-details {
+    gap: 2rem;
+  }
+
+  .contact-social-section {
+    text-align: center;
+    padding-top: 1.8rem;
+
+    h3 {
+      text-align: center;
+    }
+  }
+
+  .social-links-contact {
+    justify-content: center;
+  }
+
+  .form-intro {
+    text-align: center;
+  }
+}
+
+// Tablet (768px - 899px)
+@media (max-width: 899px) and (min-width: 768px) {
+  .contact-container {
+    padding: 8.5rem 5% 3rem;
+  }
+
+  .contact-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .contact-layout {
+    gap: 3.5rem;
+  }
+
+  .contact-details {
+    gap: 1.8rem;
+  }
+}
+
+// Mobile Landscape / Small Tablet (600px - 767px)
+@media (max-width: 767px) {
+  .contact-container {
+    padding: 8rem 4% 3rem;
+  }
+
+  .contact-header {
+    margin-bottom: 3rem;
+  }
+
+  .contact-layout {
+    gap: 3rem;
+  }
+
+  .contact-info-column {
+    gap: 2rem;
+  }
+
+  .contact-intro {
+    text-align: center;
+  }
+
+  .contact-details {
+    gap: 1.8rem;
+  }
+
+  .contact-detail-item {
+    gap: 1rem;
+
+    .detail-icon svg {
+      width: 26px;
+      height: 26px;
+      text-align: center;
+    }
+  }
+
+  .contact-social-section {
+    text-align: center;
+
+    h3 {
+      text-align: center;
+    }
+  }
+
+  .social-links-contact {
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .social-link-contact {
+    width: 44px;
+    height: 44px;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  .form-intro {
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .form-group {
+    input,
+    textarea {
+      padding: 0.95rem 1.15rem;
+    }
+  }
+}
+
+// Mobile Portrait (480px - 599px)
+@media (max-width: 599px) {
+  .contact-container {
+    padding: 7rem 4% 2.5rem;
+  }
+
+  .contact-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-layout {
+    gap: 2.5rem;
+  }
+
+  .contact-info-column {
+    gap: 1.8rem;
+  }
+
+  .contact-intro {
+    text-align: center;
+  }
+
+  .contact-details {
+    gap: 1.6rem;
+  }
+
+  .contact-detail-item {
+    gap: 1rem;
+
+    .detail-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .contact-social-section {
+    padding-top: 1.5rem;
+  }
+
+  .social-links-contact {
+    gap: 0.65rem;
+  }
+
+  .social-link-contact {
+    width: 42px;
+    height: 42px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .form-intro {
+    margin-bottom: 1.8rem;
+  }
+
+  .form-group {
+    gap: 0.4rem;
+
+    input,
+    textarea {
+      padding: 0.9rem 1.1rem;
+    }
+  }
+
+  .submit-btn {
+    padding: 1.1rem 2.2rem;
+  }
+}
+
+// Small Mobile (375px - 479px)
+@media (max-width: 479px) {
+  .contact-container {
+    padding: 6rem 4% 2rem;
+  }
+
+  .contact-header {
+    margin-bottom: 2rem;
+  }
+
+  .contact-layout {
+    gap: 2rem;
+  }
+
+  .contact-info-column {
+    gap: 1.5rem;
+  }
+
+  .contact-intro {
+    text-align: center;
+
+    p {
+      font-size: 1rem;
+    }
+  }
+
+  .contact-details {
+    gap: 1.4rem;
+  }
+
+  .contact-detail-item {
+    gap: 0.9rem;
+
+    .detail-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+    }
+
+    p, a {
+      font-size: 0.9rem;
+    }
+  }
+
+  .contact-social-section {
+    padding-top: 1.5rem;
+
+    h3 {
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+    }
+  }
+
+  .social-links-contact {
+    gap: 0.6rem;
+  }
+
+  .social-link-contact {
+    width: 40px;
+    height: 40px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .form-intro {
+    margin-bottom: 1.5rem;
+
+    h2 {
+      font-size: 1.6rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+    }
+  }
+
+  .contact-form {
+    gap: 1.25rem;
+  }
+
+  .form-group {
+    label {
+      font-size: 0.9rem;
+    }
+
+    input,
+    textarea {
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 120px;
+    }
+  }
+
+  .submit-btn {
+    padding: 1rem 2rem;
+    font-size: 0.95rem;
+
+    .arrow-icon {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}
+
+// Extra Small Mobile (< 375px)
+@media (max-width: 374px) {
+  .contact-container {
+    padding: 5.5rem 3.5% 1.8rem;
+  }
+
+  .contact-header {
+    margin-bottom: 1.8rem;
+
+    .contact-greeting {
+      font-size: 2.8rem;
+    }
+
+    .contact-subtitle {
+      font-size: 1.1rem;
+    }
+  }
+
+  .contact-layout {
+    gap: 1.8rem;
+  }
+
+  .contact-info-column {
+    gap: 1.3rem;
+  }
+
+  .contact-details {
+    gap: 1.2rem;
+  }
+
+  .contact-detail-item {
+    gap: 0.8rem;
+
+    .detail-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    h3 {
+      font-size: 1rem;
+    }
+
+    p, a {
+      font-size: 0.85rem;
+    }
+  }
+
+  .social-links-contact {
+    gap: 0.5rem;
+  }
+
+  .social-link-contact {
+    width: 38px;
+    height: 38px;
+
+    svg {
+      width: 17px;
+      height: 17px;
+    }
+  }
+
+  .form-intro {
+    margin-bottom: 1.3rem;
+
+    h2 {
+      font-size: 1.4rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+    }
+  }
+
+  .form-group {
+    gap: 0.4rem;
+
+    label {
+      font-size: 0.85rem;
+    }
+
+    input,
+    textarea {
+      padding: 0.8rem 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    textarea {
+      min-height: 100px;
+    }
+  }
+
+  .submit-btn {
+    padding: 0.9rem 1.8rem;
+    font-size: 0.9rem;
+
+    .arrow-icon {
+      width: 13px;
+      height: 13px;
+    }
+  }
+}
+
+// Landscape Mode (Mobile & Tablet)
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 600px) {
+  .contact-container {
+    padding: 6rem 4% 2rem;
+    min-height: auto;
+  }
+
+  .contact-header {
+    margin-bottom: 2rem;
+
+    .contact-greeting {
+      font-size: 3rem;
+    }
+
+    .contact-subtitle {
+      font-size: 1.2rem;
+    }
+  }
+
+  .contact-layout {
+    gap: 2rem;
+  }
+
+  .contact-info-column {
+    gap: 1.5rem;
+  }
+
+  .contact-details {
+    gap: 1.3rem;
+  }
+
+  .form-intro {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group {
+    input,
+    textarea {
+      padding: 0.8rem 1rem;
+    }
+
+    textarea {
+      min-height: 100px;
+    }
+  }
+}
+
+// iPad Pro Portrait (1024px x 1366px)
+@media (width: 1024px) and (height: 1366px) and (orientation: portrait) {
+  .contact-container {
+    padding: 10rem 6% 4rem;
+  }
+
+  .contact-header {
+    margin-bottom: 4.5rem;
+  }
+
+  .contact-layout {
+    gap: 4rem;
+  }
+}
+
+// iPad Air Portrait (820px x 1180px)
+@media (width: 820px) and (height: 1180px) and (orientation: portrait) {
+  .contact-container {
+    padding: 9rem 5.5% 3.5rem;
+  }
+
+  .contact-header {
+    margin-bottom: 4rem;
+  }
+
+  .contact-layout {
+    gap: 3.5rem;
+  }
+}

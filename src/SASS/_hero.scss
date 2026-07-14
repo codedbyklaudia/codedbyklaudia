@@ -1,0 +1,598 @@
+@import 'variables';
+@import 'mixins';
+
+// Color Palette 
+$bg-cream: #F5EDE0;
+$brown-base: #8B7355;
+$dark-brown: #5C4033;
+$cta-primary: #D4A574;
+$cta-secondary: #E8B87D;
+$accent: #C9A88F;
+
+//Base Styles
+.hero-container {
+  background: $bg-cream;
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rem 6% 4rem 8%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 650px;
+  z-index: 10;
+}
+
+.hero-text {
+  font-family: "Lora", serif;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  .greeting {
+    font-size: clamp(2.5rem, 5vw, 5.5rem);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    margin: 0;
+    line-height: 0.95;
+    color: $dark-brown;
+  }
+
+  .intro {
+    font-size: clamp(1.2rem, 2vw, 2.2rem);
+    color: $dark-brown;
+    font-style: italic;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .role {
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
+    color: $dark-brown;
+    margin: 0;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .descr {
+    font-size: clamp(0.85rem, 1vw, 1.05rem);
+    line-height: 1.7;
+    font-style: italic;
+    color: $dark-brown;
+    margin: 0;
+    max-width: 520px;
+  }
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2.5rem;
+
+  .cta-btn {
+    font-family: 'Times New Roman', serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-size: clamp(0.85rem, 1vw, 1rem);
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    
+    .btn-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+      filter: brightness(0) invert(1);
+    }
+    
+    &.primary-cta {
+      background: $cta-primary;
+      color: $bg-cream;
+      box-shadow: 0 4px 15px rgba($cta-primary, 0.25);
+
+      &:hover {
+        background: darken($cta-primary, 8%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba($cta-primary, 0.35);
+        
+        .btn-icon {
+          transform: translate(3px, -3px);
+        }
+      }
+    }
+
+    &.secondary-cta {
+      background: $cta-secondary;
+      color: $bg-cream;
+      box-shadow: 0 4px 15px rgba($cta-secondary, 0.25);
+
+      &:hover {
+        background: darken($cta-secondary, 8%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba($cta-secondary, 0.35);
+        
+        .btn-icon {
+          transform: translate(3px, -3px);
+        }
+      }
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+.hero-footer {
+  display: flex;
+  gap: 2rem;
+  margin-top: 3rem;
+  
+  a {
+    color: $brown-base;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+    
+    &:hover {
+      color: $cta-primary;
+      transform: translateY(-3px);
+    }
+  }
+}
+
+.hero-image-section {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 5;
+  margin-left: 3rem;
+  
+  .image-wrapper {
+    width: clamp(350px, 35vw, 550px);
+    height: clamp(350px, 35vw, 550px);
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: -15px 0 40px rgba($dark-brown, 0.12);
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.4s ease;
+      
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+
+// ========================================
+// RESPONSIVE BREAKPOINTS
+// ========================================
+
+// Large Desktop (1400px+)
+@media (min-width: 1400px) {
+  .hero-container {
+    padding: 8rem 8% 4rem 10%;
+  }
+  
+  .hero-content {
+    max-width: 700px;
+  }
+}
+
+// Desktop (1200px - 1399px)
+@media (max-width: 1399px) and (min-width: 1200px) {
+  .hero-container {
+    padding: 7.5rem 6% 4rem 7%;
+  }
+}
+
+// Laptop (1024px - 1199px)
+@media (max-width: 1199px) and (min-width: 1024px) {
+  .hero-container {
+    padding: 7rem 5% 4rem 6%;
+  }
+  
+  .hero-content {
+    max-width: 550px;
+  }
+  
+  .hero-image-section {
+    margin-left: 2rem;
+  }
+}
+
+// ========================================
+// TABLET LANDSCAPE (769px - 1023px)
+// Better side-by-side layout
+// ========================================
+@media (max-width: 1023px) and (min-width: 769px) {
+  .hero-container {
+    padding: 7rem 4% 4rem 5%;
+    gap: 3rem;
+  }
+
+  .hero-content {
+    max-width: 50%;
+    flex: 1;
+  }
+  
+  .hero-text {
+    gap: 1rem;
+    
+    .descr {
+      max-width: 100%;
+    }
+  }
+
+  .hero-image-section {
+    margin-left: 0;
+    flex-shrink: 0;
+    
+    .image-wrapper {
+      width: 380px;
+      height: 380px;
+    }
+  }
+
+  .hero-cta {
+    margin-top: 1.8rem;
+    
+    .cta-btn {
+      padding: 0.85rem 1.6rem;
+      font-size: 0.9rem;
+      
+      .btn-icon {
+        width: 14px;
+        height: 14px;
+      }
+    }
+  }
+
+  .hero-footer {
+    margin-top: 2.2rem;
+    gap: 1.5rem;
+    
+    a svg {
+      width: 21px;
+      height: 21px;
+    }
+  }
+}
+
+// ========================================
+// TABLET PORTRAIT & MOBILE (< 769px)
+// Stacked vertical layout
+// ========================================
+@media (max-width: 768px) {
+  .hero-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 7.5rem 3rem 3.5rem;
+    justify-content: center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    align-items: center;
+  }
+  
+  .hero-text {
+    gap: 1rem;
+    
+    .descr {
+      max-width: 100%;
+    }
+  }
+
+  .hero-image-section {
+    margin-left: 0;
+    margin-top: 2.5rem;
+    
+    .image-wrapper {
+      width: 320px;
+      height: 320px;
+    }
+  }
+
+  .hero-cta {
+    justify-content: center;
+    margin-top: 2rem;
+    
+    .cta-btn {
+      padding: 0.9rem 1.7rem;
+      font-size: 0.9rem;
+      
+      .btn-icon {
+        width: 14px;
+        height: 14px;
+      }
+    }
+  }
+
+  .hero-footer {
+    justify-content: center;
+    margin-top: 2.3rem;
+    gap: 1.6rem;
+    
+    a svg {
+      width: 21px;
+      height: 21px;
+    }
+  }
+}
+
+// ========================================
+// MOBILE LANDSCAPE (600px - 768px)
+// ========================================
+@media (max-width: 768px) and (min-width: 600px) {
+  .hero-container {
+    padding: 7rem 2.5rem 3rem;
+  }
+
+  .hero-image-section .image-wrapper {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+// ========================================
+// LARGE MOBILE (480px - 599px)
+// Buttons stack vertically
+// ========================================
+@media (max-width: 599px) {
+  .hero-container {
+    padding: 6.5rem 2rem 2.5rem;
+  }
+
+  .hero-text {
+    gap: 0.9rem;
+  }
+
+  .hero-image-section {
+    margin-top: 2rem;
+    
+    .image-wrapper {
+      width: 280px;
+      height: 280px;
+    }
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+    
+    .cta-btn {
+      width: 100%;
+      max-width: 320px;
+      padding: 1rem 2rem;
+    }
+  }
+
+  .hero-footer {
+    margin-top: 2rem;
+    gap: 1.4rem;
+    
+    a svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+// ========================================
+// MOBILE PORTRAIT (375px - 479px)
+// ========================================
+@media (max-width: 479px) and (min-width: 375px) {
+  .hero-container {
+    padding: 6rem 1.5rem 2.5rem;
+  }
+
+  .hero-text {
+    gap: 0.8rem;
+  }
+
+  .hero-image-section {
+    margin-top: 1.8rem;
+    
+    .image-wrapper {
+      width: 250px;
+      height: 250px;
+    }
+  }
+
+  .hero-cta {
+    gap: 0.75rem;
+    margin-top: 1.6rem;
+    
+    .cta-btn {
+      max-width: 300px;
+      padding: 0.95rem 1.8rem;
+      font-size: 0.88rem;
+    }
+  }
+
+  .hero-footer {
+    margin-top: 1.8rem;
+    gap: 1.3rem;
+    
+    a svg {
+      width: 19px;
+      height: 19px;
+    }
+  }
+}
+
+// ========================================
+// SMALL MOBILE (< 375px)
+// ========================================
+@media (max-width: 374px) {
+  .hero-container {
+    padding: 5.5rem 1.2rem 2rem;
+  }
+
+  .hero-text {
+    gap: 0.7rem;
+  }
+
+  .hero-image-section {
+    margin-top: 1.6rem;
+    
+    .image-wrapper {
+      width: 230px;
+      height: 230px;
+    }
+  }
+
+  .hero-cta {
+    gap: 0.7rem;
+    margin-top: 1.4rem;
+    
+    .cta-btn {
+      max-width: 280px;
+      padding: 0.9rem 1.6rem;
+      font-size: 0.85rem;
+      
+      .btn-icon {
+        width: 13px;
+        height: 13px;
+      }
+    }
+  }
+
+  .hero-footer {
+    margin-top: 1.6rem;
+    gap: 1.2rem;
+    
+    a svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+// ========================================
+// LANDSCAPE MODE OPTIMIZATION
+// ========================================
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 600px) {
+  .hero-container {
+    flex-direction: row;
+    padding: 3rem 3% 2rem 4%;
+    gap: 2rem;
+    min-height: 100vh;
+  }
+
+  .hero-content {
+    max-width: 52%;
+    text-align: left;
+    align-items: flex-start;
+  }
+  
+  .hero-text {
+    gap: 0.6rem;
+  }
+
+  .hero-image-section {
+    margin-top: 0;
+    margin-left: 0;
+    
+    .image-wrapper {
+      width: 260px;
+      height: 260px;
+    }
+  }
+
+  .hero-cta {
+    flex-direction: row;
+    justify-content: flex-start;
+    margin-top: 1rem;
+    gap: 0.7rem;
+    
+    .cta-btn {
+      width: auto;
+      padding: 0.75rem 1.4rem;
+      font-size: 0.85rem;
+    }
+  }
+
+  .hero-footer {
+    justify-content: flex-start;
+    margin-top: 1.2rem;
+    gap: 1.2rem;
+    
+    a svg {
+      width: 19px;
+      height: 19px;
+    }
+  }
+}
+
+// ========================================
+// iPAD PRO PORTRAIT (1024x1366)
+// ========================================
+@media (min-width: 1024px) and (max-width: 1024px) and (min-height: 1300px) {
+  .hero-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10rem 6rem 5rem;
+  }
+
+  .hero-content {
+    max-width: 700px;
+    align-items: center;
+  }
+  
+  .hero-text {
+    gap: 1.5rem;
+    
+    .descr {
+      max-width: 100%;
+    }
+  }
+
+  .hero-image-section {
+    margin-left: 0;
+    margin-top: 3.5rem;
+    
+    .image-wrapper {
+      width: 450px;
+      height: 450px;
+    }
+  }
+
+  .hero-cta {
+    justify-content: center;
+    margin-top: 2.5rem;
+  }
+
+  .hero-footer {
+    justify-content: center;
+    margin-top: 3rem;
+  }
+}

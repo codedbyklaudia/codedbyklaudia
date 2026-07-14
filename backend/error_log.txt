@@ -1,0 +1,39 @@
+[04-Feb-2026 16:11:47 Europe/Berlin] PHP Warning:  require(PHPMailer/src/Exception.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codedbyklaudia - new\backend\email-config.php on line 3
+[04-Feb-2026 16:11:47 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'PHPMailer/src/Exception.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codedbyklaudia - new\backend\email-config.php:3
+Stack trace:
+#0 C:\xampp\htdocs\codedbyklaudia - new\backend\contact-form.php(27): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\codedbyklaudia - new\backend\email-config.php on line 3
+[04-Feb-2026 16:19:13 Europe/Berlin] PHP Warning:  require(PHPMailer/src/Exception.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codedbyklaudia - new\backend\email-config.php on line 3
+[04-Feb-2026 16:19:13 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'PHPMailer/src/Exception.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codedbyklaudia - new\backend\email-config.php:3
+Stack trace:
+#0 C:\xampp\htdocs\codedbyklaudia - new\backend\contact-form.php(27): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\codedbyklaudia - new\backend\email-config.php on line 3
+[04-Feb-2026 16:21:01 Europe/Berlin] PHP Warning:  require(PHPMailer/src/Exception.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\codedbyklaudia - new\backend\email-config.php on line 3
+[04-Feb-2026 16:21:01 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'PHPMailer/src/Exception.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\codedbyklaudia - new\backend\email-config.php:3
+Stack trace:
+#0 C:\xampp\htdocs\codedbyklaudia - new\backend\contact-form.php(27): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\codedbyklaudia - new\backend\email-config.php on line 3
+[04-Feb-2026 16:25:14 Europe/Berlin] Email failed to: hello@codedbyklaudia.co.uk - Error: SMTP Error: Could not authenticate.
+[04-Feb-2026 16:25:15 Europe/Berlin] Email failed to: klaudia.kulawik98@outlook.com - Error: SMTP Error: Could not authenticate.
+[04-Feb-2026 16:25:15 Europe/Berlin] Contact form error: Failed to send email. Please try again or contact me directly at hello@codedbyklaudia.co.uk
+[04-Feb-2026 16:30:25 Europe/Berlin] Email sent successfully to: hello@codedbyklaudia.co.uk
+[04-Feb-2026 16:30:30 Europe/Berlin] Email sent successfully to: klaudia.kulawik98@outlook.com
+[04-Feb-2026 16:30:30 Europe/Berlin] New contact form submission from: klaudia.kulawik98@outlook.com (Klaudia)
+[04-Feb-2026 16:34:47 Europe/Berlin] Email sent successfully to: hello@codedbyklaudia.co.uk
+[04-Feb-2026 16:34:49 Europe/Berlin] Email sent successfully to: klaudia.kulawik98@outlook.com
+[04-Feb-2026 16:34:49 Europe/Berlin] New contact form submission from: klaudia.kulawik98@outlook.com (Klaudia)
+[04-Feb-2026 16:39:29 Europe/Berlin] Email sent successfully to: hello@codedbyklaudia.co.uk
+[04-Feb-2026 16:39:30 Europe/Berlin] Email sent successfully to: klaudia.kulawik98@outlook.com
+[04-Feb-2026 16:39:30 Europe/Berlin] New contact form submission from: klaudia.kulawik98@outlook.com (Klaudia)
+[04-Feb-2026 16:48:28 Europe/Berlin] Email sent successfully to: hello@codedbyklaudia.co.uk
+[04-Feb-2026 16:48:29 Europe/Berlin] Email sent successfully to: klaudia.kulawik98@outlook.com
+[04-Feb-2026 16:48:29 Europe/Berlin] New contact form submission from: klaudia.kulawik98@outlook.com (Klaudia Kulawik)
+[04-Feb-2026 16:51:32 Europe/Berlin] Email sent successfully to: hello@codedbyklaudia.co.uk
+[04-Feb-2026 16:51:50 Europe/Berlin] Email sent successfully to: klaudia.kulawik98@outlook.com
+[04-Feb-2026 16:51:50 Europe/Berlin] New contact form submission from: klaudia.kulawik98@outlook.com (Klaudia)
+[04-Feb-2026 17:18:44 Europe/Berlin] Email sent successfully to: hello@codedbyklaudia.co.uk
+[04-Feb-2026 17:18:51 Europe/Berlin] Email sent successfully to: klaudia.kulawik98@outlook.com
+[04-Feb-2026 17:18:51 Europe/Berlin] New contact form submission from: klaudia.kulawik98@outlook.com (Klaudia)
